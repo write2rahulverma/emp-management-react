@@ -1,6 +1,11 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addEmployee } from "../features/employees/employeeSlice";
 
-function EmployeeForm ({ addEmployee }) {
+function EmployeeForm () {
+
+    const dispatch = useDispatch();
+
     const [name, setName] = useState("");
     const [department, setDepartment] = useState("IT");
 
@@ -9,7 +14,9 @@ function EmployeeForm ({ addEmployee }) {
 
         if(!name.trim()) return;
 
-        addEmployee({name, department});
+        dispatch(
+            addEmployee({name, department})
+        )
 
         setName("");
         setDepartment("IT");

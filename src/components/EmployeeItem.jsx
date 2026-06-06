@@ -1,7 +1,11 @@
 import React from "react";
+import { useDispatch } from "react-redux";
+import { deleteEmployee } from "../features/employees/employeeSlice";
 
-function EmployeeItem ({ employee, deleteEmployee }) {
+function EmployeeItem ({ employee }) {
     console.log("Rendering: ", employee.name);
+
+    const dispatch = useDispatch();
 
     return (
         <div style={{
@@ -11,7 +15,7 @@ function EmployeeItem ({ employee, deleteEmployee }) {
         }}>
             <h3>{employee.name}</h3>
             <p>Department: {employee.department}</p>
-            <button onClick={() => deleteEmployee(employee.id)}>Delete</button>
+            <button onClick={() => dispatch(deleteEmployee(employee.id))}>Delete</button>
         </div>
     )
 }
