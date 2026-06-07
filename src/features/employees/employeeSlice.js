@@ -18,7 +18,7 @@ const employeeSlice = createSlice({
             });
         },
         deleteEmployee: (state, action) => {
-            state.employees.filter(emp => emp.id !== action.payload);
+            state.employees = state.employees.filter(emp => emp.id !== action.payload);
         },
         setSearchTerm: (state, action) => {
             state.searchTerm = action.payload;
